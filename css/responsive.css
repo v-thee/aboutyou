@@ -3,8 +3,36 @@
    ========================================================================== */
 
 @media (max-width: 768px) {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    .public-shell {
+        padding-top: max(24px, env(safe-area-inset-top, 0px));
+        padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+    }
+
+    .app-topbar {
+        padding-top: env(safe-area-inset-top, 0px);
+    }
+
     .app-topbar-inner {
         padding: 8px 12px;
+    }
+
+    .topbar-status {
+        min-width: 0;
+    }
+
+    .topbar-user {
+        max-width: 135px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .search-bar-input {
+        min-width: 0;
     }
 
     .topbar-title {
@@ -55,7 +83,7 @@
     }
 
     .app-main {
-        padding: 18px 12px 92px;
+        padding: 18px 12px calc(92px + env(safe-area-inset-bottom, 0px));
     }
 
     .feed-hero-title {

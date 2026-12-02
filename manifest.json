@@ -1,0 +1,17 @@
+{
+  "name": "ABOUT YOU",
+  "short_name": "ABOUT YOU",
+  "description": "words for someone somewhere.",
+  "display": "standalone",
+  "start_url": "/",
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "icons": [
+    {
+      "src": "assets/images/about-you-logo.jpeg",
+      "sizes": "2048x2048",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
