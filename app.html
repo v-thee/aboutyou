@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABOUT YOU — inbox</title>
+    <link rel="icon" type="image/jpeg" href="assets/images/about-you-logo.jpeg">
+    <link rel="apple-touch-icon" href="assets/images/about-you-logo.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/retro-ui.js" defer></script>
+    <script src="js/questions.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/feed.js" defer></script>
+    <script src="js/receivers.js" defer></script>
+    <script src="js/compose.js" defer></script>
+    <script src="js/pulse.js" defer></script>
+    <script src="js/profile.js" defer></script>
+</head>
+<body data-page="app">
+    <div class="app-shell">
+        <!-- Top Status Bar -->
+        <header class="app-topbar">
+            <div class="app-topbar-inner">
+                <div class="topbar-brand">
+                    <img src="assets/images/about-you-logo.jpeg" alt="ABOUT YOU" class="topbar-logo">
+                    <span class="topbar-title">ABOUT YOU</span>
+                </div>
+                <div class="topbar-status">
+                    <svg class="px-icon" width="22" height="14" viewBox="0 0 22 14" fill="currentColor" aria-hidden="true">
+                        <rect x="1" y="10" width="3" height="3"/><rect x="6" y="8" width="3" height="5"/>
+                        <rect x="11" y="5" width="3" height="8"/><rect x="16" y="2" width="3" height="11"/>
+                    </svg>
+                    <span id="topbarUsername" class="topbar-user">@...</span>
+                    <svg class="px-icon" width="24" height="13" viewBox="0 0 24 13" fill="currentColor" aria-hidden="true">
+                        <path d="M2 2h17v9H2V2zm2 2v5h13V4H4zm16 1h2v3h-2V5z"/>
+                        <rect x="5" y="5" width="3" height="3"/><rect x="9" y="5" width="3" height="3"/><rect x="13" y="5" width="3" height="3"/>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Desktop 5-Tab Navigation -->
+        <nav class="desktop-nav" aria-label="Main navigation">
+            <div class="desktop-nav-inner">
+                <button type="button" class="nav-tab is-active" data-tab="feed">
+                    <svg class="px-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M2 3h12v2H2V3zm0 4h12v2H2V7zm0 4h8v2H2v-2z"/>
+                    </svg>
+                    <span>FEED</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="receiver">
+                    <svg class="px-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M5 2h6v2H5V2zM4 4h8v4H4V4zm-2 6h12v2H2v-2zm0 2h12v2H2v-2z"/>
+                    </svg>
+                    <span>RECEIVER</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="compose">
+                    <svg class="px-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M1 3h14v2H1V3zm0 8h14v2H1v-2zM1 5h2v6H1V5zm12 0h2v6h-2V5zM3 5h2v2H3V5zm8 0h2v2h-2V5zM5 7h6v2H5V7z"/>
+                    </svg>
+                    <span>COMPOSE</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="pulse">
+                    <svg class="px-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M2 3h4v2H2V3zm8 0h4v2h-4V3zM1 5h14v4H1V5zm2 4h10v2H3V9zm2 2h6v2H5v-2zm2 2h2v1H7v-1z"/>
+                    </svg>
+                    <span>PULSE</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="profile">
+                    <svg class="px-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M6 2h4v2H6V2zM5 4h6v3H5V4zM3 9h10v2H3V9zm-1 2h12v3H2v-3z"/>
+                    </svg>
+                    <span>PROFILE</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Workspace -->
+        <main class="app-main">
+            <!-- TAB 1: FEED -->
+            <section id="tab-feed" class="tab-panel is-active" aria-label="Feed">
+                <div class="feed-hero">
+                    <h1 class="feed-hero-title">somewhere your name is still being typed.</h1>
+                    <p class="feed-hero-sub">words for someone somewhere.</p>
+                </div>
+
+                <div class="feed-controls">
+                    <div class="search-bar-wrap">
+                        <span class="search-bar-icon" aria-hidden="true">
+                            <svg class="px-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M4 2h6v2H4V2zM2 4h2v6H2V4zm8 0h2v6h-2V4zM4 10h6v2H4v-2zm6 1h2v2h-2v-2zm2 2h2v2h-2v-2z"/>
+                            </svg>
+                        </span>
+                        <input
+                            type="search"
+                            id="feedSearchInput"
+                            class="search-bar-input"
+                            placeholder="search receiver name..."
+                            aria-label="Search receiver name"
+                        >
+                        <button type="button" id="feedSearchClear" class="search-clear-btn" hidden>CLEAR</button>
+                    </div>
+
+                    <div class="filter-row" role="group" aria-label="Message type filter">
+                        <button type="button" class="filter-btn is-active" data-feed-filter="all">ALL</button>
+                        <button type="button" class="filter-btn" data-feed-filter="text">TEXT</button>
+                        <button type="button" class="filter-btn" data-feed-filter="media">MEDIA</button>
+                    </div>
+                </div>
+
+                <div id="feedList" class="feed-list"></div>
+            </section>
+
+            <!-- TAB 2: RECEIVER -->
+            <section id="tab-receiver" class="tab-panel" aria-label="Receiver personas">
+                <div class="section-header">
+                    <h2 class="section-title">RECEIVERS</h2>
+                    <button type="button" id="newReceiverBtn" class="btn btn-primary btn-sm">+ NEW RECEIVER</button>
+                </div>
+
+                <div id="receiversGrid" class="receivers-grid"></div>
+            </section>
+
+            <!-- TAB 3: COMPOSE -->
+            <section id="tab-compose" class="tab-panel" aria-label="Compose message">
+                <div id="composeEnvelopeStage" class="compose-envelope-stage">
+                    <button type="button" id="openComposerBtn" class="envelope-trigger" aria-label="Tap envelope to open composer">
+                        <img src="assets/images/about-you-logo.jpeg" alt="Envelope with heart" class="envelope-img">
+                    </button>
+                    <h2 class="compose-stage-title">Let your words find their place</h2>
+                    <p class="compose-stage-sub">tap the envelope to open composer</p>
+
+                    <div id="composeDraftShortcut" class="compose-draft-shortcut" hidden>
+                        <button type="button" id="openLatestDraftBtn" class="btn btn-sm">OPEN SAVED DRAFT</button>
+                    </div>
+                </div>
+
+                <div id="composeEditorStage" class="composer-phone" hidden>
+                    <div class="composer-header">
+                        <span id="composeModeLabel">CREATE TXT MESSAGE</span>
+                        <span>SMS</span>
+                    </div>
+
+                    <div class="composer-body">
+                        <div class="composer-row">
+                            <label for="composeFromInput" class="composer-row-label">FROM</label>
+                            <input
+                                type="text"
+                                id="composeFromInput"
+                                class="retro-input"
+                                maxlength="32"
+                                placeholder="your username"
+                            >
+                        </div>
+
+                        <div class="composer-row">
+                            <label for="composeToSelect" class="composer-row-label">TO</label>
+                            <div class="composer-to-wrap">
+                                <select id="composeToSelect" class="retro-select">
+                                    <option value="">-- SELECT RECEIVER --</option>
+                                </select>
+                                <button type="button" id="composeQuickReceiverBtn" class="btn btn-sm" title="Add new receiver">+</button>
+                            </div>
+                        </div>
+
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label for="composeMessageInput" class="field-label">MESSAGE</label>
+                            <textarea
+                                id="composeMessageInput"
+                                class="retro-textarea composer-textarea"
+                                placeholder="what does your heart feel today?"
+                            ></textarea>
+                            <div class="composer-counter">
+                                <span id="composeCharCount">0 CHARS</span>
+                                <span id="composeDraftBadge"></span>
+                            </div>
+                        </div>
+
+                        <div id="composeMediaPreview" class="composer-media-preview" hidden>
+                            <div class="composer-media-info">
+                                <img id="composeMediaThumb" class="composer-media-mini-thumb" alt="Selected media preview" hidden>
+                                <div>
+                                    <div id="composeMediaName" style="font-size:18px;"></div>
+                                    <div id="composeMediaSize" style="font-size:15px;color:#555;"></div>
+                                </div>
+                            </div>
+                            <button type="button" id="composeRemoveMediaBtn" class="btn btn-sm">REMOVE</button>
+                        </div>
+
+                        <input type="file" id="composeFileInput" hidden>
+                    </div>
+
+                    <div class="composer-softkeys">
+                        <div id="composeOptionsMenu" class="retro-options-menu" hidden>
+                            <div class="retro-options-header">OPTIONS</div>
+                            <button type="button" class="retro-option-item" data-compose-action="send">
+                                <span class="retro-option-num">1.</span><span>SEND</span>
+                            </button>
+                            <button type="button" class="retro-option-item" data-compose-action="clear">
+                                <span class="retro-option-num">2.</span><span>CLEAR</span>
+                            </button>
+                            <button type="button" class="retro-option-item" data-compose-action="draft">
+                                <span class="retro-option-num">3.</span><span>SAVE AS DRAFT</span>
+                            </button>
+                            <button type="button" class="retro-option-item" data-compose-action="media">
+                                <span class="retro-option-num">4.</span><span>INSERT MEDIA</span>
+                            </button>
+                            <button type="button" class="retro-option-item" data-compose-action="exit">
+                                <span class="retro-option-num">5.</span><span>EXIT</span>
+                            </button>
+                        </div>
+
+                        <button type="button" id="composeOptionsBtn" class="softkey-btn">OPTIONS</button>
+                        <button type="button" id="composeExitBtn" class="softkey-btn">EXIT</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: PULSE -->
+            <section id="tab-pulse" class="tab-panel" aria-label="Daily Pulse">
+                <div class="section-header">
+                    <h2 class="section-title">PULSE</h2>
+                    <span id="pulseDayLabel" style="font-size:18px;color:#555;">DAY -- / 365</span>
+                </div>
+
+                <div class="pulse-today-card">
+                    <div class="pulse-card-bar">
+                        <span>TODAY'S PROMPT</span>
+                        <span id="pulseDateLabel">----</span>
+                    </div>
+                    <div class="pulse-card-body">
+                        <h3 id="pulseQuestionText" class="pulse-question">Loading today's question...</h3>
+
+                        <form id="pulseForm">
+                            <div class="field-group">
+                                <label for="pulseAnswerInput" class="sr-only">Your reflection</label>
+                                <textarea
+                                    id="pulseAnswerInput"
+                                    class="retro-textarea"
+                                    placeholder="write your reflection for today..."
+                                ></textarea>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                                <span id="pulseStatusNote" style="font-size:17px;color:#555;"></span>
+                                <button type="submit" id="pulseSaveBtn" class="btn btn-primary">SAVE</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="section-header" style="margin-top:26px;">
+                    <h3 class="section-title" style="font-size:24px;">PREVIOUS ENTRIES</h3>
+                </div>
+                <div id="pulseHistoryList" class="pulse-history-list"></div>
+            </section>
+
+            <!-- TAB 5: PROFILE -->
+            <section id="tab-profile" class="tab-panel" aria-label="Profile and archives">
+                <div class="profile-card">
+                    <div class="profile-banner-wrap">
+                        <img id="profileBannerImg" class="profile-banner-img" alt="Profile banner" hidden>
+                        <div class="profile-banner-actions">
+                            <button type="button" id="uploadBannerBtn" class="btn btn-sm">BANNER</button>
+                            <button type="button" id="removeBannerBtn" class="btn btn-sm" hidden>CLEAR</button>
+                        </div>
+                        <input type="file" id="bannerFileInput" accept="image/*" hidden>
+                    </div>
+
+                    <div class="profile-identity">
+                        <div class="profile-avatar-row">
+                            <div class="profile-avatar-box">
+                                <img id="profileAvatarImg" alt="Profile avatar" hidden>
+                                <span id="profileAvatarFallback" aria-hidden="true">
+                                    <svg class="px-icon" width="44" height="44" viewBox="0 0 16 16" fill="currentColor">
+                                        <path d="M6 2h4v2H6V2zM5 4h6v3H5V4zM3 9h10v2H3V9zm-1 2h12v3H2v-3z"/>
+                                    </svg>
+                                </span>
+                            </div>
+
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <button type="button" id="uploadAvatarBtn" class="btn btn-sm">CHANGE AVATAR</button>
+                                <button type="button" id="removeAvatarBtn" class="btn btn-sm" hidden>REMOVE</button>
+                                <button type="button" id="logoutBtn" class="btn btn-sm btn-primary">LOG OUT</button>
+                            </div>
+                            <input type="file" id="avatarFileInput" accept="image/*" hidden>
+                        </div>
+
+                        <h2 id="profileDisplayName" class="profile-name">...</h2>
+                        <div id="profileUsernameHandle" class="profile-handle">@...</div>
+                        <p id="profileBioText" class="profile-bio"></p>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="profile-stat-cell">
+                            <span id="statMessagesSent" class="profile-stat-num">0</span>
+                            <span class="profile-stat-label">MESSAGES SENT</span>
+                        </div>
+                        <div class="profile-stat-cell">
+                            <span id="statPulsesAnswered" class="profile-stat-num">0</span>
+                            <span class="profile-stat-label">PULSES ANSWERED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Sub-Tabs -->
+                <div class="profile-subtabs" role="tablist" aria-label="Profile sections">
+                    <button type="button" class="filter-btn is-active" data-profile-subtab="texts">MY TEXTS</button>
+                    <button type="button" class="filter-btn" data-profile-subtab="pulses">MY PULSES</button>
+                    <button type="button" class="filter-btn" data-profile-subtab="edit">EDIT PROFILE</button>
+                </div>
+
+                <!-- MY TEXTS ARCHIVE -->
+                <div id="profilePanelTexts" class="archive-box">
+                    <div class="section-header" style="margin-bottom:12px;">
+                        <h3 class="section-title" style="font-size:24px;">MY TEXTS</h3>
+                        <div class="filter-row">
+                            <button type="button" class="filter-btn is-active" data-texts-filter="sent">SENT</button>
+                            <button type="button" class="filter-btn" data-texts-filter="draft">DRAFTS</button>
+                        </div>
+                    </div>
+                    <div id="profileTextsList" class="archive-list"></div>
+                </div>
+
+                <!-- MY PULSES ARCHIVE -->
+                <div id="profilePanelPulses" class="archive-box" hidden>
+                    <div class="section-header" style="margin-bottom:12px;">
+                        <h3 class="section-title" style="font-size:24px;">MY PULSES</h3>
+                    </div>
+                    <div id="profilePulsesList" class="archive-list"></div>
+                </div>
+
+                <!-- EDIT PROFILE & PASSWORD -->
+                <div id="profilePanelEdit" class="archive-box" hidden>
+                    <h3 class="section-title" style="font-size:24px;margin-bottom:14px;">EDIT PROFILE</h3>
+                    <form id="saveProfileForm">
+                        <div class="field-group">
+                            <label for="editDisplayName" class="field-label">DISPLAY NAME</label>
+                            <input type="text" id="editDisplayName" class="retro-input" maxlength="40" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="editUsername" class="field-label">USERNAME</label>
+                            <input type="text" id="editUsername" class="retro-input" maxlength="24" required>
+                            <div class="field-hint">3-24 characters (a-z, 0-9, _ or .).</div>
+                        </div>
+                        <div class="field-group">
+                            <label for="editBio" class="field-label">SHORT BIO</label>
+                            <textarea id="editBio" class="retro-textarea" style="min-height:90px;" maxlength="240" placeholder="a short note about you..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">SAVE PROFILE</button>
+                    </form>
+
+                    <div class="pixel-divider"></div>
+
+                    <h3 class="section-title" style="font-size:24px;margin-bottom:14px;">CHANGE PASSWORD</h3>
+                    <form id="changePasswordForm">
+                        <div class="field-group">
+                            <label for="editNewPassword" class="field-label">NEW PASSWORD</label>
+                            <input type="password" id="editNewPassword" class="retro-input" placeholder="minimum 6 characters" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="editConfirmPassword" class="field-label">CONFIRM NEW PASSWORD</label>
+                            <input type="password" id="editConfirmPassword" class="retro-input" placeholder="re-enter new password" required>
+                        </div>
+                        <button type="submit" class="btn">UPDATE PASSWORD</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+            <button type="button" class="mobile-nav-btn is-active" data-tab="feed">
+                <svg class="px-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M2 3h12v2H2V3zm0 4h12v2H2V7zm0 4h8v2H2v-2z"/>
+                </svg>
+                <span>FEED</span>
+            </button>
+            <button type="button" class="mobile-nav-btn" data-tab="receiver">
+                <svg class="px-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M5 2h6v2H5V2zM4 4h8v4H4V4zm-2 6h12v2H2v-2zm0 2h12v2H2v-2z"/>
+                </svg>
+                <span>RECEIVER</span>
+            </button>
+            <button type="button" class="mobile-nav-btn" data-tab="compose">
+                <svg class="px-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M1 3h14v2H1V3zm0 8h14v2H1v-2zM1 5h2v6H1V5zm12 0h2v6h-2V5zM3 5h2v2H3V5zm8 0h2v2h-2V5zM5 7h6v2H5V7z"/>
+                </svg>
+                <span>COMPOSE</span>
+            </button>
+            <button type="button" class="mobile-nav-btn" data-tab="pulse">
+                <svg class="px-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M2 3h4v2H2V3zm8 0h4v2h-4V3zM1 5h14v4H1V5zm2 4h10v2H3V9zm2 2h6v2H5v-2zm2 2h2v1H7v-1z"/>
+                </svg>
+                <span>PULSE</span>
+            </button>
+            <button type="button" class="mobile-nav-btn" data-tab="profile">
+                <svg class="px-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M6 2h4v2H6V2zM5 4h6v3H5V4zM3 9h10v2H3V9zm-1 2h12v3H2v-3z"/>
+                </svg>
+                <span>PROFILE</span>
+            </button>
+        </nav>
+    </div>
+</body>
+</html>

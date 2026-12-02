@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGISTER — ABOUT YOU</title>
+    <link rel="icon" type="image/jpeg" href="assets/images/about-you-logo.jpeg">
+    <link rel="apple-touch-icon" href="assets/images/about-you-logo.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/retro-ui.js" defer></script>
+    <script src="js/auth.js" defer></script>
+</head>
+<body data-page="register">
+    <div class="public-shell">
+        <main class="auth-card">
+            <div class="auth-statusbar">
+                <span>NEW PROFILE // REGISTER</span>
+                <span aria-hidden="true">
+                    <svg class="px-icon" width="22" height="14" viewBox="0 0 22 14" fill="currentColor"><rect x="1" y="10" width="3" height="3"/><rect x="6" y="8" width="3" height="5"/><rect x="11" y="5" width="3" height="8"/><rect x="16" y="2" width="3" height="11"/></svg>
+                </span>
+            </div>
+
+            <div class="auth-body">
+                <div class="auth-brand">
+                    <img src="assets/images/about-you-logo.jpeg" alt="ABOUT YOU logo" class="auth-brand-logo">
+                    <div>
+                        <h1 class="auth-brand-title">ABOUT YOU</h1>
+                        <div class="auth-brand-sub">create your private inbox</div>
+                    </div>
+                </div>
+
+                <div id="authNotice" class="retro-notice" hidden></div>
+
+                <form id="registerForm" novalidate>
+                    <div class="field-group">
+                        <label for="regDisplayName" class="field-label">DISPLAY NAME</label>
+                        <input
+                            type="text"
+                            id="regDisplayName"
+                            class="retro-input"
+                            maxlength="40"
+                            placeholder="your name"
+                            required
+                        >
+                    </div>
+
+                    <div class="field-group">
+                        <label for="regUsername" class="field-label">USERNAME</label>
+                        <input
+                            type="text"
+                            id="regUsername"
+                            class="retro-input"
+                            autocomplete="username"
+                            maxlength="24"
+                            placeholder="letters, numbers, _ or ."
+                            required
+                        >
+                        <div class="field-hint">3-24 characters (a-z, 0-9, underscore, dot).</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="regEmail" class="field-label">EMAIL ADDRESS</label>
+                        <input
+                            type="email"
+                            id="regEmail"
+                            class="retro-input"
+                            autocomplete="email"
+                            placeholder="you@example.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="field-group">
+                        <label for="regPassword" class="field-label">PASSWORD</label>
+                        <div class="password-wrap">
+                            <input
+                                type="password"
+                                id="regPassword"
+                                class="retro-input"
+                                autocomplete="new-password"
+                                placeholder="minimum 6 characters"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-toggle-password="regPassword"
+                                aria-label="Show or hide password"
+                            >SHOW</button>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="regConfirmPassword" class="field-label">CONFIRM PASSWORD</label>
+                        <div class="password-wrap">
+                            <input
+                                type="password"
+                                id="regConfirmPassword"
+                                class="retro-input"
+                                autocomplete="new-password"
+                                placeholder="re-enter password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-toggle-password="regConfirmPassword"
+                                aria-label="Show or hide confirm password"
+                            >SHOW</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block">REGISTER</button>
+                </form>
+
+                <div id="confirmSuccessBox" class="retro-notice" hidden>
+                    <p style="margin:0 0 12px;">
+                        <strong>CONFIRMATION EMAIL SENT.</strong><br>
+                        Please check your inbox (<span id="confirmEmailTarget"></span>) and open the confirmation link, then log in.
+                    </p>
+                    <a href="login.html" class="btn btn-primary btn-block">GO TO LOG IN</a>
+                </div>
+
+                <div class="auth-links">
+                    <a href="login.html">ALREADY HAVE AN ACCOUNT? LOG IN</a>
+                    <a href="index.html">RETURN TO LANDING PAGE</a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="developer-credit">
+            <span>DEVELOPED BY</span>
+            <strong>THERESA VALIENTE</strong>
+        </footer>
+    </div>
+</body>
+</html>

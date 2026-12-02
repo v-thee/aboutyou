@@ -1,0 +1,131 @@
+/* ==========================================================================
+   ABOUT YOU - Responsive Breakpoints (Tablet & Mobile Phone Proportions)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .app-topbar-inner {
+        padding: 8px 12px;
+    }
+
+    .topbar-title {
+        font-size: 23px;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: var(--surface);
+        border-top: var(--border-thick);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .mobile-nav-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 7px 4px;
+        border: none;
+        border-right: 1px solid var(--black);
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .mobile-nav-btn:last-child {
+        border-right: none;
+    }
+
+    .mobile-nav-btn.is-active {
+        background: var(--black);
+        color: var(--surface);
+    }
+
+    .app-main {
+        padding: 18px 12px 92px;
+    }
+
+    .feed-hero-title {
+        font-size: 26px;
+    }
+
+    .sms-text {
+        font-size: 22px;
+    }
+
+    .composer-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .composer-body {
+        padding: 14px;
+    }
+
+    .retro-options-menu {
+        left: 8px;
+        right: 8px;
+        width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    html,
+    body {
+        font-size: 18px;
+    }
+
+    .landing-main {
+        padding: 28px 18px;
+    }
+
+    .landing-title {
+        font-size: 38px;
+    }
+
+    .landing-actions {
+        flex-direction: column;
+    }
+
+    .landing-actions .btn {
+        width: 100%;
+    }
+
+    .auth-body {
+        padding: 18px 16px;
+    }
+
+    .topbar-status .topbar-signal-label {
+        display: none;
+    }
+
+    .receivers-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-stat-cell:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--black);
+    }
+
+    .pulse-question {
+        font-size: 24px;
+    }
+}
