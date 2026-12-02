@@ -8,12 +8,8 @@
     }
 
     .public-shell {
-        padding-top: max(24px, env(safe-area-inset-top, 0px));
-        padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
-    }
-
-    .app-topbar {
-        padding-top: env(safe-area-inset-top, 0px);
+        padding-top: calc(12px + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     }
 
     .app-topbar-inner {
@@ -83,7 +79,7 @@
     }
 
     .app-main {
-        padding: 18px 12px calc(92px + env(safe-area-inset-bottom, 0px));
+        padding: 12px 12px calc(76px + env(safe-area-inset-bottom, 0px));
     }
 
     .feed-hero-title {
