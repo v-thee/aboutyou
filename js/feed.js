@@ -133,7 +133,7 @@
 
                     <div class="sms-screen-softkeys">
                         <button type="button" class="softkey-btn" data-feed-options="${esc(msg.id)}">Options</button>
-                        <button type="button" class="softkey-btn" data-open-msg="${esc(msg.id)}">${msg.media_path ? 'View' : 'Open'}</button>
+                        <button type="button" class="softkey-btn" data-open-msg="${esc(msg.id)}">Open</button>
                     </div>
                 </article>
             `;
@@ -144,7 +144,18 @@
         });
 
         listEl.querySelectorAll('[data-open-msg]').forEach((el) => {
-            el.addEventListener('click', () => AboutYou.app.openMessageDetailModal(el.getAttribute('data-open-msg')));
+            el.addEventListener('click', () => {
+                const msg = AboutYou.app.state.messages.find((item) => item.id === el.getAttribute('data-open-msg'));
+                if (msg?.media_path && (msg.media_type || '').toLowerCase().startsWith('image/')) {
+                    AboutYou.app.openImageViewerModal(msg.id);
+                } else {
+                    AboutYou.app.openMessageDetailModal(el.getAttribute('data-open-msg'));
+                }
+            });
+        });
+
+        listEl.querySelectorAll('[data-open-image]').forEach((el) => {
+            el.addEventListener('click', () => AboutYou.app.openImageViewerModal(el.getAttribute('data-open-image')));
         });
 
         listEl.querySelectorAll('[data-download-msg]').forEach((btn) => {

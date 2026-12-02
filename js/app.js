@@ -243,6 +243,51 @@
         }
     }
 
+    async function openImageViewerModal(messageId) {
+        const msg = state.messages.find((m) => m.id === messageId);
+        if (!msg?.media_path || !(msg.media_type || '').toLowerCase().startsWith('image/')) return;
+
+        try {
+            const imageUrl = await AboutYou.supa.getSignedUrl(msg.media_path);
+            if (!imageUrl) throw new Error('Could not create a secure link for this image.');
+
+            const esc = AboutYou.utils.escapeHtml;
+            const fileName = msg.media_name || msg.media_path.split('/').pop() || 'image';
+            const userAgent = global.navigator.userAgent || '';
+            const isIOS = /iPad|iPhone|iPod/i.test(userAgent) ||
+                (global.navigator.platform === 'MacIntel' && global.navigator.maxTouchPoints > 1);
+            const downloadAction = isIOS
+                ? `<a class="btn btn-primary image-viewer-download" href="${esc(imageUrl)}" target="_blank" rel="noopener noreferrer">DOWNLOAD IMAGE</a>`
+                : '<button type="button" class="btn btn-primary image-viewer-download" data-image-viewer-download>DOWNLOAD IMAGE</button>';
+            const iosSaveHint = isIOS
+                ? '<p class="image-viewer-hint">On iPhone or iPad, open the original image, then touch and hold it to save or share.</p>'
+                : '';
+            const bodyHtml = `
+                <div class="image-viewer">
+                    <img class="image-viewer-image" src="${esc(imageUrl)}" alt="${esc(fileName)}">
+                    <p class="image-viewer-filename">${esc(fileName)}</p>
+                    ${downloadAction}
+                    ${iosSaveHint}
+                </div>
+            `;
+
+            const modalEl = AboutYou.ui.openModal({
+                title: 'IMAGE VIEWER',
+                bodyHtml,
+                rightActionText: 'CLOSE'
+            });
+            modalEl.querySelector('.retro-phone-dialog').classList.add('retro-image-viewer-dialog');
+            modalEl.querySelector('.retro-dialog-screen-left').classList.add('retro-image-viewer-screen');
+
+            const downloadBtn = modalEl.querySelector('[data-image-viewer-download]');
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', () => handleDownloadMessageMedia(msg));
+            }
+        } catch (err) {
+            await AboutYou.ui.showError('IMAGE UNAVAILABLE', AboutYou.utils.extractErrorMessage(err));
+        }
+    }
+
     async function handleDownloadMessageMedia(msg) {
         if (!msg?.media_path) return;
         AboutYou.ui.showLoading('DOWNLOADING...', 'file', msg.media_name || 'PREPARING FILE');
@@ -308,7 +353,7 @@
         if (type.startsWith('image/')) {
             return `
                 <div class="sms-media-box">
-                    <img src="${esc(signedUrl)}" alt="${name}" class="sms-media-thumb" ${inModal ? '' : `data-open-msg="${esc(msg.id)}"`}>
+                    <img src="${esc(signedUrl)}" alt="${name}" class="sms-media-thumb" ${inModal ? '' : `data-open-image="${esc(msg.id)}"`}>
                     <div class="sms-media-file" style="border-top:1px solid #000;margin-top:6px;">
                         <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${name}</span>
                         ${inModal
@@ -423,6 +468,7 @@
         refreshSignedUrls,
         renderAllViews,
         openMessageDetailModal,
+        openImageViewerModal,
         handleDownloadMessageMedia,
         deleteMessageById,
         renderMediaHtml

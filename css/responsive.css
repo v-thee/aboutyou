@@ -104,6 +104,19 @@
         right: 8px;
         width: auto;
     }
+
+    .retro-image-viewer-dialog {
+        max-width: 100%;
+    }
+
+    .retro-image-viewer-screen {
+        max-height: calc(100dvh - 170px);
+        padding: 8px;
+    }
+
+    .image-viewer-image {
+        max-height: calc(100dvh - 300px);
+    }
 }
 
 @media (max-width: 480px) {
